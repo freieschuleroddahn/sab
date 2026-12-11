@@ -1,6 +1,7 @@
 <script lang="ts">
     import { page } from '$app/stores';
     import PocketBase from 'pocketbase';
+    import { PB_URL } from '$lib/pocketbase.js';
     import Kompetenz from '$lib/elements/Kompetenz.svelte';
     import { user } from '$lib/stores/user.js';
 
@@ -12,7 +13,7 @@
     let newKompetenzBeschreibung = '';
     let creating = false;
   
-      const url = 'https://sab-roddahn.kruw.de/'
+      const url = PB_URL
       const pb = new PocketBase(url)
 
 async function getFaecher(fach) {

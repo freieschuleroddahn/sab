@@ -1,8 +1,9 @@
 <script>
     import PocketBase from 'pocketbase';
+    import { PB_URL } from '$lib/pocketbase.js';
     import { user } from '$lib/stores/user.js';
 
-    const pb = new PocketBase('https://sab-roddahn.kruw.de/');
+    const pb = new PocketBase(PB_URL);
 
     export let document;
 
@@ -66,7 +67,7 @@
     }
 
     function viewFile() {
-      const fileUrl = `https://sab-roddahn.kruw.de/api/files/${document.collectionName}/${document.id}/${document.file}`;
+      const fileUrl = `${PB_URL}api/files/${document.collectionName}/${document.id}/${document.file}`;
       
       if (document.file.toLowerCase().includes('.pdf')) {
         // Open PDF in new tab
@@ -122,7 +123,7 @@
 <div class="file-card">
   {#if isImageFile(document.file)}
     <img
-      src="{`https://sab-roddahn.kruw.de/api/files/${document.collectionName}/${document.id}/${document.file}`}?thumb=300x300"
+      src="{`${PB_URL}api/files/${document.collectionName}/${document.id}/${document.file}`}?thumb=300x300"
       alt={document.name}
       class="file-preview"
     />
@@ -147,7 +148,7 @@
       👁️ Ansehen
     </button>
     <a 
-      href="{`https://sab-roddahn.kruw.de/api/files/${document.collectionName}/${document.id}/${document.file}`}" 
+      href="{`${PB_URL}api/files/${document.collectionName}/${document.id}/${document.file}`}" 
       download 
       class="download-btn"
       on:click={() => updateSeen($user.id, document.id, document.expand, false)}

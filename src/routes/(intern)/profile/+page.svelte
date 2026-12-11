@@ -1,9 +1,10 @@
 <script lang="ts">
     import { user } from '$lib/stores/user.js';
     import PocketBase from 'pocketbase';
+    import { PB_URL } from '$lib/pocketbase.js';
     import { goto } from '$app/navigation';
     
-    const pb = new PocketBase('https://sab-roddahn.kruw.de');
+    const pb = new PocketBase(PB_URL);
     
     interface FormData {
         name: string;

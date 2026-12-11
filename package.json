@@ -4,6 +4,9 @@
 	"private": true,
 	"scripts": {
 		"dev": "vite dev",
+		"dev:local": "node scripts/dev-local.mjs",
+		"dev:local:stop": "node scripts/dev-local.mjs stop",
+		"dev:local:reset": "node scripts/dev-local.mjs reset",
 		"build": "vite build",
 		"preview": "vite preview",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",

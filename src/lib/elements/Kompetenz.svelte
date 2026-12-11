@@ -1,10 +1,11 @@
 <script>
   import PocketBase from 'pocketbase';
+  import { PB_URL } from '$lib/pocketbase.js';
   import { user } from '$lib/stores/user.js';
   import Datei from '$lib/elements/Datei.svelte';
   import RangeSlider from 'svelte-range-slider-pips';
 
-  const pb = new PocketBase('https://sab-roddahn.kruw.de/');
+  const pb = new PocketBase(PB_URL);
   
   export let data;
 

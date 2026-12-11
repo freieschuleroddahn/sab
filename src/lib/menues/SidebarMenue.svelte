@@ -1,11 +1,12 @@
 <script>
   import { page } from '$app/stores';
   import PocketBase from 'pocketbase';
+  import { PB_URL } from '$lib/pocketbase.js';
 
   let fachbereiche = [];
   let active;
 
-  const pb = new PocketBase('https://sab-roddahn.kruw.de/');
+  const pb = new PocketBase(PB_URL);
 
   async function getFaecher() {
     try {

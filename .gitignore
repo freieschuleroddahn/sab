@@ -8,3 +8,6 @@ node_modules
 !.env.example
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+/.pocketbase
+/.dev-local.json
+/pocketbase/pb_data

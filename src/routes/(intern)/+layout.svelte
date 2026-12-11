@@ -6,7 +6,8 @@
     import { browser } from '$app/environment';
 
     import PocketBase from 'pocketbase';
-    const url = 'https://sab-roddahn.kruw.de/'
+    import { PB_URL } from '$lib/pocketbase.js';
+    const url = PB_URL
     const pb = new PocketBase(url)
 
     let color = $user.theme_color_hue || 200;

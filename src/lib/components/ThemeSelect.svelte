@@ -2,12 +2,13 @@
     import { onMount } from 'svelte';
     import { user } from '$lib/stores/user.js';
     import PocketBase from 'pocketbase';
+    import { PB_URL } from '$lib/pocketbase.js';
 
     export let color = null;
     let myColor = 0;
     let mounted = false;
 
-    const pb = new PocketBase('https://sab-roddahn.kruw.de/');
+    const pb = new PocketBase(PB_URL);
 
     onMount(() => {
         // Use user's theme color if available, otherwise fallback to session storage

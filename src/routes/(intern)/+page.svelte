@@ -2,11 +2,12 @@
 	import Box from "$lib/elements/Box.svelte";
 
     import PocketBase from 'pocketbase';
+    import { PB_URL } from '$lib/pocketbase.js';
 
 let fachbereiche = [];
 let active;
 
-const pb = new PocketBase('https://sab-roddahn.kruw.de/');
+const pb = new PocketBase(PB_URL);
 
 async function getFaecher() {
   try {

@@ -1,11 +1,12 @@
 <script>
     
     import PocketBase from 'pocketbase';
+    import { PB_URL } from '$lib/pocketbase.js';
     import { user } from '$lib/stores/user.js';
     import { goto } from '$app/navigation';
     import { browser } from '$app/environment';
 
-    const url = 'https://sab-roddahn.kruw.de/'
+    const url = PB_URL
     const pb = new PocketBase(url)
 
     let password = "";

@@ -83,6 +83,26 @@ button {
 	margin-bottom: 1rem;
 }
 
+/* A button that looks like the text around it: for headers that open or close
+   something and must be reachable by keyboard. */
+button.plain-button {
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: inherit;
+	padding: 0;
+	margin: 0;
+	width: auto;
+	border-radius: 0;
+	display: inline-block;
+	cursor: pointer;
+}
+
+button.plain-button:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 2px;
+}
+
 textarea,
 select {
 	font-family: inherit;

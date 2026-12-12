@@ -95,21 +95,23 @@
 				return item.name.includes(suchwort);
 			})}
 			{#if kompetenzen.length > 0}
-				<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-noninteractive-element-interactions -->
-				<h3
-					class="pointer header"
-					class:opened={offen == thema.id}
-					on:click={() => {
-						if (offen == thema.id) {
-							offen = null;
-						} else {
-							offen = thema.id;
-						}
-					}}
-				>
-					<div class="arrow">⮞</div>
-					{thema.name}
-					{kompetenzen.length}
+				<h3 class="header" class:opened={offen == thema.id}>
+					<button
+						type="button"
+						class="plain-button header-toggle"
+						aria-expanded={offen == thema.id}
+						on:click={() => {
+							if (offen == thema.id) {
+								offen = null;
+							} else {
+								offen = thema.id;
+							}
+						}}
+					>
+						<span class="arrow" aria-hidden="true">⮞</span>
+						{thema.name}
+						{kompetenzen.length}
+					</button>
 				</h3>
 
 				{#if thema.expand && offen == thema.id}
@@ -186,6 +188,12 @@
 <style>
 	.header:hover {
 		opacity: 0.5;
+	}
+
+	.header-toggle {
+		display: block;
+		width: 100%;
+		text-align: left;
 	}
 
 	.header .arrow {

@@ -9,6 +9,7 @@
 
 	let loading = false;
 	let previewFile = null;
+	let returnFocusTo = null; // Element focused before the preview opened
 
 	async function updateDone(userID, dateiID, userDatei) {
 		loading = true;
@@ -69,7 +70,8 @@
 			// Open PDF in new tab
 			window.open(fileUrl, '_blank');
 		} else if (isImageFile(document.file)) {
-			// Show image in modal
+			// Show image in modal. `document` is this component's prop, hence window.document.
+			returnFocusTo = window.document.activeElement;
 			previewFile = {
 				filename: document.name,
 				url: fileUrl
@@ -88,6 +90,12 @@
 
 	function closePreview() {
 		previewFile = null;
+		returnFocusTo?.focus();
+		returnFocusTo = null;
+	}
+
+	function focusOnMount(node) {
+		node.focus();
 	}
 
 	function handleKeydown(event) {
@@ -172,13 +180,23 @@
 
 <!-- Image Preview Modal -->
 {#if previewFile}
-	<!-- svelte-ignore a11y-click-events-have-key-events -->
-	<!-- svelte-ignore a11y-no-static-element-interactions -->
-	<div class="preview-modal" on:click={closePreview}>
-		<!-- svelte-ignore a11y-click-events-have-key-events -->
-		<!-- svelte-ignore a11y-no-static-element-interactions -->
-		<div class="preview-content" on:click|stopPropagation>
-			<button class="close-btn" on:click={closePreview}>✕</button>
+	<div class="preview-modal" role="dialog" aria-modal="true" aria-label={previewFile.filename}>
+		<!-- Clicking beside the preview closes it; Escape does the same (handleKeydown). -->
+		<button
+			type="button"
+			class="preview-backdrop"
+			tabindex="-1"
+			aria-label="Vorschau schließen"
+			on:click={closePreview}
+		></button>
+		<div class="preview-content">
+			<button
+				type="button"
+				class="close-btn"
+				aria-label="Vorschau schließen"
+				use:focusOnMount
+				on:click={closePreview}>✕</button
+			>
 			<div class="preview-header">
 				<h3>{previewFile.filename}</h3>
 			</div>
@@ -360,9 +378,24 @@
 		flex-direction: column;
 	}
 
+	.preview-backdrop {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		cursor: default;
+	}
+
 	.close-btn {
 		position: absolute;
 		top: 0.5rem;
+		margin: 0;
+		padding: 0;
+		color: #333;
 		right: 0.5rem;
 		background: rgba(255, 255, 255, 0.9);
 		border: none;

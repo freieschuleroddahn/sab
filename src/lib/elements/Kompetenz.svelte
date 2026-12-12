@@ -18,6 +18,7 @@
 	let fileInput;
 	let ukFiles = [];
 	let previewFile = null; // For image preview modal
+	let returnFocusTo = null; // Element focused before the preview opened
 
 	// Status calculation
 	const getStatus = (value) => {
@@ -149,12 +150,19 @@
 			window.open(pb.getFileUrl(file, file.datei), '_blank');
 		} else {
 			// Show image in modal
+			returnFocusTo = document.activeElement;
 			previewFile = file;
 		}
 	}
 
 	function closePreview() {
 		previewFile = null;
+		returnFocusTo?.focus();
+		returnFocusTo = null;
+	}
+
+	function focusOnMount(node) {
+		node.focus();
 	}
 
 	// Close modal on escape key
@@ -167,9 +175,18 @@
 
 <!-- <pre>{JSON.stringify(data, null, 2)}</pre> -->
 <div class="competency-card">
-	<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
-	<div class="header" on:click={() => (opened = !opened)}>
-		<h3>{data?.name || 'Unnamed Competency'}</h3>
+	<div class="header">
+		<h3>
+			<!-- Its ::after covers the whole header, so a click anywhere on it toggles the card. -->
+			<button
+				type="button"
+				class="plain-button header-toggle"
+				aria-expanded={opened}
+				on:click={() => (opened = !opened)}
+			>
+				{data?.name || 'Unnamed Competency'}
+			</button>
+		</h3>
 		<div class="status-buttons">
 			<button
 				on:click|preventDefault|stopPropagation={() => setWert(50)}
@@ -289,12 +306,23 @@
 	{/if}
 
 	{#if previewFile}
-		<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
-		<div class="preview-modal" on:click={closePreview}>
-			<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
-			<div class="preview-content" on:click|stopPropagation>
-				<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
-				<span class="close-preview" on:click={closePreview}>✖️</span>
+		<div class="preview-modal" role="dialog" aria-modal="true" aria-label="Vorschau">
+			<!-- Clicking beside the preview closes it; Escape does the same (handleKeydown). -->
+			<button
+				type="button"
+				class="preview-backdrop"
+				tabindex="-1"
+				aria-label="Vorschau schließen"
+				on:click={closePreview}
+			></button>
+			<div class="preview-content">
+				<button
+					type="button"
+					class="close-preview"
+					aria-label="Vorschau schließen"
+					use:focusOnMount
+					on:click={closePreview}>✖️</button
+				>
 				{#if previewFile.datei.includes('.pdf')}
 					<embed
 						src={pb.getFileUrl(previewFile, previewFile.datei)}
@@ -331,6 +359,7 @@
 	}
 
 	.header {
+		position: relative;
 		padding: 1.5rem;
 		background: var(--surface-muted);
 		display: flex;
@@ -344,7 +373,23 @@
 		background: var(--surface-alt);
 	}
 
+	.header-toggle::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	.header-toggle:focus-visible {
+		outline: none;
+	}
+
+	.header-toggle:focus-visible::after {
+		outline: 2px solid var(--primary);
+		outline-offset: -2px;
+	}
+
 	.status-buttons {
+		position: relative;
 		display: flex;
 		gap: 1rem;
 	}
@@ -615,10 +660,25 @@
 		justify-content: center;
 	}
 
+	.preview-backdrop {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		cursor: default;
+	}
+
 	.close-preview {
 		position: absolute;
 		top: 0.5rem;
 		right: 0.5rem;
+		margin: 0;
+		padding: 0;
+		color: #333;
 		background: rgba(255, 255, 255, 0.9);
 		border: none;
 		border-radius: 50%;

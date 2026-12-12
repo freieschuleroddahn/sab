@@ -31,16 +31,17 @@
 
 	{#each fachbereiche as fachbereich}
 		<div class="item">
-			<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
-			<div
-				class="header"
+			<button
+				type="button"
+				class="plain-button header"
 				class:opened={active == fachbereich.id && fachbereich.expand}
+				aria-expanded={active == fachbereich.id}
 				on:click={() => {
 					active = fachbereich.id;
 				}}
 			>
 				{fachbereich.name}
-			</div>
+			</button>
 
 			<div class="menu">
 				{#if active == fachbereich.id && fachbereich.expand}
@@ -57,6 +58,9 @@
 
 <style lang="scss">
 	.header {
+		display: block;
+		width: 100%;
+		text-align: left;
 		padding: 0.5rem 0;
 		font-weight: bold;
 	}

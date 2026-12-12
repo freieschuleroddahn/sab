@@ -3,7 +3,6 @@
 	import { PB_URL } from '$lib/pocketbase.js';
 
 	let fachbereiche = [];
-	let active;
 
 	const pb = new PocketBase(PB_URL);
 
@@ -25,14 +24,7 @@
 <div class="main">
 	{#each fachbereiche as fachbereich}
 		<div class="container">
-			<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
-			<div
-				class="header"
-				class:opened={active == fachbereich.id && fachbereich.expand}
-				on:click={() => {
-					active = fachbereich.id;
-				}}
-			>
+			<div class="header">
 				<h2>{fachbereich.name}</h2>
 			</div>
 

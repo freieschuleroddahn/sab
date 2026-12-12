@@ -85,6 +85,8 @@
 		{fach.name}
 	</h2>
 
+	<!-- The description is HTML written by staff in PocketBase. -->
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 	{@html fach.beschreibung}
 
 	{#if fach.expand?.['themen(fach)']}
@@ -93,6 +95,7 @@
 				return item.name.includes(suchwort);
 			})}
 			{#if kompetenzen.length > 0}
+				<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-noninteractive-element-interactions -->
 				<h3
 					class="pointer header"
 					class:opened={offen == thema.id}

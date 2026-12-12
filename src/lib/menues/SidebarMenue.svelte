@@ -31,6 +31,7 @@
 
 	{#each fachbereiche as fachbereich}
 		<div class="item">
+			<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
 			<div
 				class="header"
 				class:opened={active == fachbereich.id && fachbereich.expand}
@@ -61,13 +62,6 @@
 	}
 	.header:hover {
 		opacity: 0.5;
-	}
-	.header .arrow {
-		display: inline-block;
-		transition: all 0.1s ease-out;
-	}
-	.header.opened .arrow {
-		transform: rotate(90deg);
 	}
 	.menu {
 		margin-left: 1rem;

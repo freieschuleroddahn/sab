@@ -23,7 +23,12 @@ module.exports = {
 		},
 		{
 			files: ['*.ts'],
-			parser: '@typescript-eslint/parser'
+			parser: '@typescript-eslint/parser',
+			rules: {
+				// TypeScript itself checks these; the core rules misread type declarations.
+				'no-undef': 'off',
+				'no-unused-vars': 'off'
+			}
 		},
 		{
 			// PocketBase JS migrations run in PocketBase's JSVM, which provides these globals.

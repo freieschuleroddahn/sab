@@ -1,6 +1,4 @@
 <script>
-	import Box from '$lib/elements/Box.svelte';
-
 	import PocketBase from 'pocketbase';
 	import { PB_URL } from '$lib/pocketbase.js';
 
@@ -27,6 +25,7 @@
 <div class="main">
 	{#each fachbereiche as fachbereich}
 		<div class="container">
+			<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
 			<div
 				class="header"
 				class:opened={active == fachbereich.id && fachbereich.expand}

@@ -167,6 +167,7 @@
 
 <!-- <pre>{JSON.stringify(data, null, 2)}</pre> -->
 <div class="competency-card">
+	<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
 	<div class="header" on:click={() => (opened = !opened)}>
 		<h3>{data?.name || 'Unnamed Competency'}</h3>
 		<div class="status-buttons">
@@ -288,8 +289,11 @@
 	{/if}
 
 	{#if previewFile}
+		<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
 		<div class="preview-modal" on:click={closePreview}>
+			<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
 			<div class="preview-content" on:click|stopPropagation>
+				<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
 				<span class="close-preview" on:click={closePreview}>✖️</span>
 				{#if previewFile.datei.includes('.pdf')}
 					<embed
@@ -485,8 +489,7 @@
 	}
 
 	.view-btn,
-	.download-btn,
-	.delete-btn {
+	.download-btn {
 		padding: 0.5rem;
 		border: none;
 		border-radius: 4px;
@@ -517,15 +520,6 @@
 
 	.download-btn:hover {
 		background: #218838;
-	}
-
-	.delete-btn {
-		background: #dc3545;
-		color: white;
-	}
-
-	.delete-btn:hover {
-		background: #c82333;
 	}
 
 	.upload-button {

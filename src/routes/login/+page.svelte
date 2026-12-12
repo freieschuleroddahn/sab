@@ -86,10 +86,4 @@
 		margin-bottom: 1rem;
 		border: 1px solid #ffcccc;
 	}
-
-	.centered {
-		position: absolute;
-		top: 100vh;
-		left: 50%;
-	}
 </style>

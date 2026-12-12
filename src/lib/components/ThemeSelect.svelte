@@ -39,7 +39,7 @@
 		// If user is logged in, save to their profile
 		if ($user.id) {
 			try {
-				const updatedUser = await pb.collection('users').update($user.id, {
+				await pb.collection('users').update($user.id, {
 					theme_color_hue: c
 				});
 				// Update the user store

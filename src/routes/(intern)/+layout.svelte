@@ -1,7 +1,6 @@
 <script>
 	import SidebarMenu from '$lib/menues/SidebarMenue.svelte';
 	import { user } from '$lib/stores/user.js';
-	import ThemeSelect from '$lib/components/ThemeSelect.svelte';
 	import { goto } from '$app/navigation';
 	import { browser } from '$app/environment';
 
@@ -67,17 +66,6 @@
 		display: flex;
 		align-items: flex-start;
 		min-height: 100vh;
-	}
-
-	header {
-		width: 100%;
-		padding: 10px;
-		text-align: center;
-		position: sticky;
-		top: 0;
-		background: var(--surface);
-		box-shadow: 0 7px 29px rgba(100, 100, 111, 0.15);
-		z-index: 99;
 	}
 
 	main {

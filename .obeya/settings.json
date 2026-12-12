@@ -1,6 +1,6 @@
 {
 	"setup": "npm ci",
-	"checks": ["npm run build"],
+	"checks": ["npm run lint", "npm run build"],
 	"language": "en",
 	"app": {
 		"run": "A SvelteKit app (Svelte 4, Vite) whose only backend is PocketBase. Never work against the production PocketBase (sab-roddahn.kruw.de, real students' data): run `npm run dev:local` in your workspace in the background. It downloads PocketBase into `.pocketbase/` on first start, starts it on the first free port from 8090, applies `pocketbase/pb_migrations/` (the production schema plus made-up sample data), then starts Vite on the first free port from 5173 pointed at it (VITE_POCKETBASE_URL). Once both answer, it prints the addresses and writes them with the PIDs to `.dev-local.json`: `app` is the URL to open, `admin` PocketBase's admin UI (admin@sab.local / admin12345). Log in to the app as `demo` with the password `demo12345`: a student with progress in Mathematik (Brüche, Gleichungen, a picture and a PDF to open) and Englisch; open a subject from the menu on the left (Sprachen, Mathematik & Naturwissenschaften). Svelte changes reload by themselves; after a new migration in `pocketbase/pb_migrations/` restart (`npm run dev:local:stop`, then start again); `npm run dev:local:reset` stops it and deletes the local database, seeded anew on the next start. Stop it with `npm run dev:local:stop`, which ends exactly the processes in `.dev-local.json`.",

@@ -20,7 +20,11 @@ const pbHome = path.join(root, '.pocketbase');
 const pbDir = path.join(pbHome, 'pb_data');
 const stateFile = path.join(root, '.dev-local.json');
 const isWin = process.platform === 'win32';
-const pbBin = path.join(pbHome, `pocketbase-${PB_VERSION}`, isWin ? 'pocketbase.exe' : 'pocketbase');
+const pbBin = path.join(
+	pbHome,
+	`pocketbase-${PB_VERSION}`,
+	isWin ? 'pocketbase.exe' : 'pocketbase'
+);
 
 const command = process.argv[2] || 'start';
 if (command === 'stop') stop();
@@ -98,7 +102,9 @@ async function ensurePocketBase() {
 	if (process.platform === 'linux') execFileSync('unzip', ['-o', '-q', zip, '-d', dir]);
 	else {
 		// Windows' own bsdtar reads zip files; a GNU tar earlier in PATH (Git Bash) does not.
-		const tar = isWin ? path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe') : 'tar';
+		const tar = isWin
+			? path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe')
+			: 'tar';
 		execFileSync(tar, ['-xf', zip, '-C', dir]);
 	}
 	fs.rmSync(zip);
@@ -142,8 +148,17 @@ async function start() {
 
 	const pb = spawn(
 		pbBin,
-		['serve', `--http=127.0.0.1:${pbPort}`, `--dir=${pbDir}`, `--migrationsDir=${path.join(root, 'pocketbase', 'pb_migrations')}`],
-		{ cwd: root, stdio: 'inherit', env: { ...process.env, SAB_SEED_DIR: path.join(root, 'pocketbase', 'seed-files') } }
+		[
+			'serve',
+			`--http=127.0.0.1:${pbPort}`,
+			`--dir=${pbDir}`,
+			`--migrationsDir=${path.join(root, 'pocketbase', 'pb_migrations')}`
+		],
+		{
+			cwd: root,
+			stdio: 'inherit',
+			env: { ...process.env, SAB_SEED_DIR: path.join(root, 'pocketbase', 'seed-files') }
+		}
 	);
 	children.push(pb);
 	pb.on('exit', (code) => {
@@ -152,11 +167,21 @@ async function start() {
 	});
 	await waitFor(`${pbUrl}/api/health`, 30000);
 
-	const vite = spawn(process.execPath, [path.join(root, 'node_modules', 'vite', 'bin', 'vite.js'), 'dev', '--port', String(appPort), '--strictPort'], {
-		cwd: root,
-		stdio: 'inherit',
-		env: { ...process.env, VITE_POCKETBASE_URL: `${pbUrl}/` }
-	});
+	const vite = spawn(
+		process.execPath,
+		[
+			path.join(root, 'node_modules', 'vite', 'bin', 'vite.js'),
+			'dev',
+			'--port',
+			String(appPort),
+			'--strictPort'
+		],
+		{
+			cwd: root,
+			stdio: 'inherit',
+			env: { ...process.env, VITE_POCKETBASE_URL: `${pbUrl}/` }
+		}
+	);
 	children.push(vite);
 	vite.on('exit', (code) => {
 		console.error(`Vite exited (${code}).`);

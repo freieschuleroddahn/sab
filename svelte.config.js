@@ -13,9 +13,9 @@ const config = {
 	vitePlugin: {
 		// set to true for defaults or customize with object
 		inspector: {
-		  toggleKeyCombo: 'control-y',
+			toggleKeyCombo: 'control-y'
 		}
-	  }
+	}
 };
 
 export default config;

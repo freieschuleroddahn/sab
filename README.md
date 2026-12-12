@@ -1,4 +1,4 @@
-# SAB – Schüler*innen-Arbeitsbuch
+# SAB – Schüler\*innen-Arbeitsbuch
 
 ## Local development with a local PocketBase
 
